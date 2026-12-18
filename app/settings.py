@@ -1,11 +1,11 @@
-from functools import lru_cache
+﻿from functools import lru_cache
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "AI Recruitment & Candidate Screening System"
+    app_name: str = "HireLens"
     environment: str = "development"
     database_url: str = "sqlite:///./recruitment.db"
     redis_url: str = "redis://localhost:6379/0"
