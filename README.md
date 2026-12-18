@@ -1,9 +1,9 @@
-﻿# HireLens — AI Recruitment & Candidate Screening System
+# HireLens — AI Recruitment & Candidate Screening System
 
 
 HireLens helps recruiters compare resumes against a job description. Each match links to the original resume text so a reviewer can check the evidence, ask follow-up questions and record a decision.
 
-[Local dashboard](http://127.0.0.1:8000/dashboard/) · [Local API docs](http://127.0.0.1:8000/docs) · [Local health check](http://127.0.0.1:8000/health) · [Postman collection](postman/recruitment.postman_collection.json) · [Development log](ROADMAP.md)
+[Live dashboard](https://recruitment-screening-32v5.onrender.com/dashboard/) · [Live API docs](https://recruitment-screening-32v5.onrender.com/docs) · [Live health check](https://recruitment-screening-32v5.onrender.com/health) · [GitHub repository](https://github.com/sankets038/ai-recruitment-candidate-screening) · [Local dashboard](http://127.0.0.1:8000/dashboard/) · [Local API docs](http://127.0.0.1:8000/docs) · [Local health check](http://127.0.0.1:8000/health) · [Postman collection](postman/recruitment.postman_collection.json) · [Development log](ROADMAP.md)
 
 ## Evaluator walkthrough
 
@@ -166,7 +166,7 @@ SQLAlchemy supports both databases through the same models. The local quick star
 1. In Render, create a **Blueprint** from the GitHub branch containing `render.yaml`. Review the proposed free web service and free PostgreSQL database. The database accepts internal connections from the service.
 2. Enter `RECRUITER_USERNAME` and `RECRUITER_PASSWORD` for the evaluator account. Use a username of 3–80 letters, numbers, underscores, dots, @ signs or hyphens and a password of 12–200 characters. Enter the Upstash TLS connection string as `REDIS_URL` and the Groq key as `LLM_API_KEY` in Render. The Blueprint supplies the database URL.
 3. Apply the Blueprint. On first startup the service creates the schema, the recruiter account, and a synthetic job with two sample candidates. Repeated starts preserve saved work. Local SQLite data stays on your computer.
-4. From the service's assigned HTTPS address, visit `/health`, open `/dashboard/`, sign in and run screening on **Backend Developer (demo)**. Open interview questions, compare both results and export a report. Use the same host with `/docs` for Swagger. Share the dashboard URL and provide evaluator credentials privately.
+4. Open the [live health check](https://recruitment-screening-32v5.onrender.com/health), then the [live dashboard](https://recruitment-screening-32v5.onrender.com/dashboard/). Sign in and run screening on **Backend Developer (demo)**. Open interview questions, compare both results and export a report. Use the [live API docs](https://recruitment-screening-32v5.onrender.com/docs) for Swagger. Share the dashboard URL and provide evaluator credentials privately.
 
 For an existing deployment, push the tested changes to the connected branch. Follow the new commit under **Deploys** or use **Manual Deploy → Deploy latest commit** if automatic deploys are disabled. The management actions reuse the existing job status and tables. Keep the same database and environment variables. After the deployment goes live, check `/health` and refresh `/dashboard/`. Test with a new synthetic job and profile. Deleting the final job will leave the workspace empty on subsequent restarts.
 
@@ -174,7 +174,7 @@ Render's free PostgreSQL instance expires after 30 days. Schedule the evaluation
 
 ## Run the Postman walkthrough
 
-Import the [Postman collection](postman/recruitment.postman_collection.json). Create a private environment with local values for `username`, `password` and `baseUrl`. Use `http://127.0.0.1:8000` locally or `http://127.0.0.1:8000` for the hosted demo. Run all 12 requests in order with cookies enabled. Each run creates a new synthetic job and two applicants and uses their returned IDs for screening and interview questions.
+Import the [Postman collection](postman/recruitment.postman_collection.json). Create a private environment with local values for `username`, `password` and `baseUrl`. Set `baseUrl` to `http://127.0.0.1:8000` locally or `https://recruitment-screening-32v5.onrender.com` for the hosted demo. Run all 12 requests in order with cookies enabled. Each run creates a new synthetic job and two applicants and uses their returned IDs for screening and interview questions.
 
 ## Project layout
 
@@ -196,3 +196,4 @@ Copy `.env.example` to `.env` for local settings. Keep credentials in `.env` or 
 ## Responsible use
 
 This tool supports initial screening. It must present job-related evidence and uncertainty, and a recruiter must make every hiring decision. Do not use protected characteristics to score or rank candidates.
+
